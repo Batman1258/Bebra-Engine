@@ -1,0 +1,48 @@
+;
+; kernel_mode.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = kernel_mode.cat
+DriverVer   = 09/23/2026,1.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+kernel_mode.sys = 1,,
+
+[DefaultInstall.NTamd64]
+CopyFiles = File_Copy
+
+[DefaultInstall.NTarm64]
+CopyFiles = File_Copy
+
+[File_Copy]
+kernel_mode.sys
+
+[DefaultInstall.NTamd64.Services]
+AddService = kernel_mode,0,kernel_mode_Service_Inst
+
+[DefaultInstall.NTarm64.Services]
+AddService = kernel_mode,0,kernel_mode_Service_Inst
+
+[kernel_mode_Service_Inst]
+DisplayName    = %kernel_mode.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\kernel_mode.sys
+
+[Strings]
+ManufacturerName = "Bebra-DMP"
+DiskName = "Bebra-DMP Installation Disk"
+kernel_mode.SVCDESC = "Bebra-DMP Service"

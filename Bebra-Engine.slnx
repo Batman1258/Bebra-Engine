@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="km.vcxproj" Id="d684e667-2b61-ea87-e498-dc5ba862ed7d">
+    <Deploy />
+  </Project>
+</Solution>
