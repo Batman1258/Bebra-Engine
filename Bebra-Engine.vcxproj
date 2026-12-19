@@ -28,7 +28,7 @@
     <MinimumVisualStudioVersion>12.0</MinimumVisualStudioVersion>
     <Configuration>Debug</Configuration>
     <Platform Condition="'$(Platform)' == ''">x64</Platform>
-    <RootNamespace>kernel_mode</RootNamespace>
+    <RootNamespace>Bebra-Engine</RootNamespace>
     <TargetName>Bebra-Engine</TargetName>
     <ProjectName>Bebra-Engine</ProjectName>
   </PropertyGroup>
