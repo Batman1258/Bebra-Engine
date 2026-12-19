@@ -1,5 +1,5 @@
 ;
-; kernel_mode.inf
+; Bebra-Engine.inf
 ;
 
 [Version]
@@ -7,7 +7,7 @@ Signature   = "$WINDOWS NT$"
 Class       = System
 ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
 Provider    = %ManufacturerName%
-CatalogFile = kernel_mode.cat
+CatalogFile = Bebra-Engine.cat
 DriverVer   = 09/23/2026,1.0.0.0
 PnpLockdown = 1
 
@@ -18,7 +18,7 @@ DefaultDestDir = 13
 1 = %DiskName%,,,""
 
 [SourceDisksFiles]
-kernel_mode.sys = 1,,
+Bebra-Engine.sys = 1,,
 
 [DefaultInstall.NTamd64]
 CopyFiles = File_Copy
@@ -27,22 +27,22 @@ CopyFiles = File_Copy
 CopyFiles = File_Copy
 
 [File_Copy]
-kernel_mode.sys
+Bebra-Engine.sys
 
 [DefaultInstall.NTamd64.Services]
-AddService = kernel_mode,0,kernel_mode_Service_Inst
+AddService = Bebra-Engine,0,Bebra-Engine_Service_Inst
 
 [DefaultInstall.NTarm64.Services]
-AddService = kernel_mode,0,kernel_mode_Service_Inst
+AddService = Bebra-Engine,0,Bebra-Engine_Service_Inst
 
-[kernel_mode_Service_Inst]
-DisplayName    = %kernel_mode.SVCDESC%
+[Bebra-Engine_Service_Inst]
+DisplayName    = %Bebra-Engine.SVCDESC%
 ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
 StartType      = 3               ; SERVICE_DEMAND_START
 ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
-ServiceBinary  = %13%\kernel_mode.sys
+ServiceBinary  = %13%\Bebra-Engine.sys
 
 [Strings]
 ManufacturerName = "Bebra-DMP"
 DiskName = "Bebra-DMP Installation Disk"
-kernel_mode.SVCDESC = "Bebra-DMP Service"
+Bebra-Engine.SVCDESC = "Bebra-DMP Service"
